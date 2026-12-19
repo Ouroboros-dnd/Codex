@@ -2,7 +2,7 @@
 <elements>
 	<info>
 		<name>Kender Race</name>
-		<update version="0.0.1">
+		<update version="0.0.0">
 			<file name="Race-Kender.xml" url="https://raw.githubusercontent.com/Ouroboros-dnd/Codex/Master/Ouroboros-Codex/vandersnitch-guide-to-races-and-cultures/Race-Kender.xml" />
 		</update>
 	</info>
@@ -11,7 +11,7 @@
 		<description>
 			<h4>PHYSICAL DESCRIPTION</h4>
 			<p>Kender are humanoids that resemble halflings at a young age, with youthful features. However, they are taller and thinner. Most kender place their hair in a topknot, which is a source of racial pride. They rarely grow more than 4 feet tall. As they age, they gain a wizened look, which, coupled with their pointed ears, can make them look more elven in appearance. However, their skin tones are notably darker than most elves ranging from Toffee to Expresso Brown. </p>
-			<h4>HISTORY</h4>
+			<h4>HISTORYd</h4>
 			<p>Kenders are one of the ancestor races in the world of Arune, and attribute thier origins from the God of Chaos, Kira. Kender have built a reputation to be a race of fey children who never grew out of the inquisitive stage of their lives that all children possess. Their incessant need to know the whys and hows of the world combined with their vulnerability to boredom has earned them infamy as trouble makers. Because of their curiosity and inability to control it, they often will wander without fear leaving thier clan at their "age of adventure" to explore nd learn more of the world. Unfortunately, this fearless curiousity and thier propensity for unconcious kleptomania results in frequent tragedy and distrust from neighboring races.</p>
 			<h4>SOCIETY</h4>
 			<p>People say it is a miracle any kender exist anymore due to their self-destructive nature. Due to thier child-like curiosity and lack of fear, its frequently thought that settlements run by them would be equal to a village run entirely by small children. Fortunately, this is not the case. While Kenders tend to be unable to form large organized groups by themselves, they are able to form small clans run by 3 or 5 elders. Any larger of a settlement requires the mixing of other, mroe level-headed races such as their cousins, the halflings.</p>
@@ -92,7 +92,7 @@
 			<stat name="sleight of hand:proficiency" value="proficiency" bonus="double" />
 		</rules>
 	</element>
-	
+
 	<element name="Fearless" type="Racial Trait" source="The Vandersnitch Guide to Races and Cultures" id="ID_OBC_VGRC_RACIAL_TRAIT_KENDER_FEARLESS">
 		<description>
 			<p>You are immune to being frightened.</p>
