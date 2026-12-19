@@ -6,14 +6,14 @@ This enforces the link and version rules described in [CONTRIBUTING.md](../CONTR
 
 ## When CI runs
 
-- **Event:** pull request targeting `master`
+- **Event:** pull request targeting `Master`
 - **Path filter:** the PR must touch at least one `**/*.index` or `**/*.xml` file
 
 PRs that only change other paths (for example, only `.github` or docs) do not trigger this workflow.
 
 ## What gets validated
 
-The script compares the PR branch to the base branch (`origin/master` by default) using `git diff base...HEAD`.
+The script compares the PR branch to the base branch (`origin/Master` by default) using `git diff base...HEAD`.
 
 ### Scope
 
@@ -63,14 +63,14 @@ New files in the PR, or existing `.xml` files only newly linked from an index, d
 From the repository root, with changes **committed** on your branch (same as CI):
 
 ```bash
-python .github/scripts/validate_elements.py --base-ref origin/master
+python .github/scripts/validate_elements.py --base-ref origin/Master
 ```
 
 Options:
 
 | Flag / env | Purpose |
 |------------|---------|
-| `--base-ref` | Git ref for the merge base comparison (default: `origin/master`). |
+| `--base-ref` | Git ref for the merge base comparison (default: `origin/Master`). |
 | `--repo-root` | Repository root (default: inferred from script location). |
 | `ELEMENTS_URL_PREFIX` | Expected raw URL prefix when forks use different hosts or paths. |
 
@@ -95,7 +95,7 @@ core/monster-manual.index:
 
 ## Requiring the check before merge
 
-After this workflow is on `master`, enable branch protection and require the status check **Validate Elements** (job name in the workflow file).
+After this workflow is on `Master`, enable branch protection for **`Master`** and require the status check **Validate Elements / Validate Elements** (appears after the workflow completes on at least one PR).
 
 ## Out of scope
 

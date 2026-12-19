@@ -340,8 +340,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--base-ref",
-        default="origin/master",
-        help="Git ref to compare against (default: origin/master)",
+        default="origin/Master",
+        help="Git ref to compare against (default: origin/Master)",
     )
     parser.add_argument(
         "--repo-root",
