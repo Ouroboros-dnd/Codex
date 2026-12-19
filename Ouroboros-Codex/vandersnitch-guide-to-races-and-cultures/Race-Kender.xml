@@ -2,7 +2,7 @@
 <elements>
 	<info>
 		<name>Kender Race</name>
-		<update version="0.0.0">
+		<update version="0.0.1">
 			<file name="Race-Kender.xml" url="https://raw.githubusercontent.com/Ouroboros-dnd/Codex/Master/Ouroboros-Codex/vandersnitch-guide-to-races-and-cultures/Race-Kender.xml" />
 		</update>
 	</info>

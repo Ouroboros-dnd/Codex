@@ -9,7 +9,7 @@ This enforces the link and version rules described in [CONTRIBUTING.md](../CONTR
 - **Event:** pull request targeting `Master`
 - **Path filter:** the PR must touch at least one `**/*.index` or `**/*.xml` file
 
-PRs that only change other paths (for example, only `.github` or docs) do not trigger this workflow.
+PRs that only change other paths (for example, only `.github` or docs) do not trigger this workflow. GitHub also skips a push when **that commit alone** does not touch `.index` / `.xml`, even if earlier commits on the PR do — push an element file change or use **Actions → Validate Elements → Run workflow** (`workflow_dispatch`).
 
 ## What gets validated
 

@@ -6,6 +6,8 @@ on:
     paths:
       - '**/*.index'
       - '**/*.xml'
+  # Lets maintainers run the validator without a path-filtered PR push (Actions → Run workflow).
+  workflow_dispatch:
 
 jobs:
   validate:
