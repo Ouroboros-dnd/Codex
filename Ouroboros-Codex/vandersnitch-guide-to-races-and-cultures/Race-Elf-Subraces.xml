@@ -5,7 +5,7 @@
 			<file name="Race-Elf-Subraces.xml" url="https://raw.githubusercontent.com/Ouroboros-dnd/Codex/Master/Ouroboros-Codex/vandersnitch-guide-to-races-and-cultures/Race-Elf-Subraces.xml" />
 		</update>
 	</info>
-	
+
 	<!--Moon Elf-->
 	<element name="Moon Elf" type="Sub Race" source="The Vandersnitch Guide to Races and Cultures" id="ID_OBC_VGRC_SUB_RACE_MOON_ELF">
 		<supports>Elf</supports>
@@ -14,6 +14,7 @@
 			<p class="indent">More suited to temperate and chilled environments, moon elves typically sport alabaster skin, sometimes tinged blue with hair of silver-white, black, or frosted blue, though various shades of blond, brown, and red are not uncommon. Their eyes are blue or green flecked with gold. </p>
 			<p class="indent"><strong><em>Ability Score Increase.</em></strong> Your Intelligence score increases by 1</p>
 			<p class="indent"><strong><em>Innate Spellcasting.</em></strong> You know the cantrip Mind Sliver. You can also can cast Comprehend Languages an unlimited times using this feature. Starting at 3rd level you can cast Blur* using this ability, but once you've done so, you can't cast it again using this trait until you finish a long rest. Intelligence is your spellcasting ability for these spells. </p>
+			<p class="indent"><strong><em>Strong Mind.</em></strong> You have advantage on Wisdom saving throws. </p>
 			<p class="indent"><strong><em>Strong Mind.</em></strong> You have advantage on Wisdom saving throws. </p>
 			<p class="indent"><strong><em>Extra Languages.</em></strong> You can speak, read, and write sylvan. </p>
 		</description>
