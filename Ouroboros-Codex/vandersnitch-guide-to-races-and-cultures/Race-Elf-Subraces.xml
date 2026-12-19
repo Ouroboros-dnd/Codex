@@ -5,7 +5,7 @@
 			<file name="Race-Elf-Subraces.xml" url="https://raw.githubusercontent.com/Ouroboros-dnd/Codex/Master/Ouroboros-Codex/vandersnitch-guide-to-races-and-cultures/Race-Elf-Subraces.xml" />
 		</update>
 	</info>
-	
+
 	<!--Moon Elf-->
 	<element name="Moon Elf" type="Sub Race" source="The Vandersnitch Guide to Races and Cultures" id="ID_OBC_VGRC_SUB_RACE_MOON_ELF">
 		<supports>Elf</supports>
@@ -22,6 +22,7 @@
 			<stat name="intelligence" value="1" requirements="!ID_WOTC_TCOE_OPTION_CUSTOMIZED_ASI" />
 			<select type="Ability Score Improvement" name="Custom Ability Score Improvement +1" supports="Custom Ability Score Increase 1" requirements="ID_WOTC_TCOE_OPTION_CUSTOMIZED_ASI" />
 			<grant type="Language" id="ID_LANGUAGE_SYLVAN" requirements="!ID_WOTC_TCOE_OPTION_CUSTOMIZED_LANGUAGE" />
+			<grant type="Racial Trait" id="ID_OBC_VGRC_RACIAL_TRAIT_MOON_ELF_INNATE_SPELLCASTING" />
 			<grant type="Racial Trait" id="ID_OBC_VGRC_RACIAL_TRAIT_MOON_ELF_INNATE_SPELLCASTING" />
 			<grant type="Racial Trait" id="ID_OBC_VGRC_RACIAL_TRAIT_STRONG_MIND" />
 		</rules>
