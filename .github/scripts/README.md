@@ -7,7 +7,7 @@ This enforces the link and version rules described in [CONTRIBUTING.md](../CONTR
 ## When CI runs
 
 - **Event:** pull request targeting `master`
-- **Path filter:** the PR must touch at least one `**/*.index` or `**/*.xml` file
+- **Path filter:** the PR must touch at least one `**/*.index`, `**/*.xml`, or `.github/scripts/validate_elements.py` file
 
 PRs that only change other paths (for example, only `.github` or docs) do not trigger this workflow.
 
@@ -92,6 +92,13 @@ core/monster-manual.index:
 - **Python:** 3.12 via `actions/setup-python@v5`
 - **Dependencies:** none (stdlib only)
 - **Checkout:** full history (`fetch-depth: 0`) so base-branch versions and index diffs are available
+
+When validation fails in GitHub Actions, the script writes:
+
+- **Job summary** (open the failed **Validate Elements** check → Summary): markdown list of files and errors
+- **Annotations** on the check and **Files changed** tab (`::error` workflow commands)
+
+Set `VALIDATE_ELEMENTS_NO_ANNOTATIONS=1` to disable GitHub-specific output locally in Actions if needed.
 
 ## Requiring the check before merge
 
