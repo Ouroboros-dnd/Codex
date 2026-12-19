@@ -2,7 +2,7 @@
 <elements>
 	<info>
 		<name>Kender Race</name>
-		<update version="0.0.1">
+		<update version="0.0.2">
 			<file name="Race-Kender.xml" url="https://raw.githubusercontent.com/Ouroboros-dnd/Codex/Master/Ouroboros-Codex/vandersnitch-guide-to-races-and-cultures/Race-Kender.xml" />
 		</update>
 	</info>
@@ -92,7 +92,7 @@
 			<stat name="sleight of hand:proficiency" value="proficiency" bonus="double" />
 		</rules>
 	</element>
-	
+
 	<element name="Fearless" type="Racial Trait" source="The Vandersnitch Guide to Races and Cultures" id="ID_OBC_VGRC_RACIAL_TRAIT_KENDER_FEARLESS">
 		<description>
 			<p>You are immune to being frightened.</p>
