@@ -315,20 +315,112 @@ def build_validation_targets(
     return url_targets, modified_files
 
 
+def escape_github_actions_message(text: str) -> str:
+    """Escape workflow command payload per GitHub Actions docs."""
+    return (
+        text.replace("%", "%25")
+        .replace("\r\n", "%0A")
+        .replace("\n", "%0A")
+        .replace("\r", "%0D")
+        .replace(":", "%3A")
+    )
+
+
+def format_github_annotation(
+    level: str,
+    file_path: str,
+    message: str,
+    *,
+    line: int = 1,
+    title: str | None = None,
+) -> str:
+    """Build a ``::error`` / ``::warning`` workflow command for CI annotations."""
+    props = [f"file={file_path}", f"line={line}"]
+    if title:
+        props.append(f"title={escape_github_actions_message(title)}")
+    body = escape_github_actions_message(message)
+    return f"::{level} {','.join(props)}::{body}"
+
+
+def github_annotations_enabled() -> bool:
+    """True when running in GitHub Actions and annotations were not disabled."""
+    return os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get(
+        "VALIDATE_ELEMENTS_NO_ANNOTATIONS"
+    ) not in ("1", "true", "yes")
+
+
+def write_github_step_summary(
+    url_errors: dict[str, list[str]],
+    version_errors: list[tuple[str, str]],
+) -> None:
+    """Append a markdown report visible on the failed job summary page."""
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary_path:
+        return
+
+    lines = [
+        "## Elements validation failed",
+        "",
+        "Fix the issues below in the listed files, then push again.",
+        "",
+    ]
+
+    for path, errors in sorted(url_errors.items()):
+        lines.append(f"### `{path}`")
+        lines.append("")
+        for error in errors:
+            lines.append(f"- {error}")
+        lines.append("")
+
+    for path, error in version_errors:
+        lines.append(f"### `{path}`")
+        lines.append("")
+        lines.append(f"- {error}")
+        lines.append("")
+
+    with open(summary_path, "a", encoding="utf-8") as summary_file:
+        summary_file.write("\n".join(lines))
+
+
 def print_errors(
     url_errors: dict[str, list[str]],
     version_errors: list[tuple[str, str]],
 ) -> None:
+    """Print failures for local runs; in CI, also emit annotations and a job summary."""
+    use_github_output = github_annotations_enabled()
+
     for path, errors in sorted(url_errors.items()):
         print(path + ":")
         for error in errors:
             print(f"  - {error}")
+            if use_github_output:
+                section = error.split(":", 1)[0] if ": " in error else "validation"
+                print(
+                    format_github_annotation(
+                        "error",
+                        path,
+                        error,
+                        title=section,
+                    )
+                )
         print()
 
     for path, error in version_errors:
         print(path + ":")
         print(f"  - {error}")
         print()
+        if use_github_output:
+            print(
+                format_github_annotation(
+                    "error",
+                    path,
+                    error,
+                    title="version",
+                )
+            )
+
+    if use_github_output and (url_errors or version_errors):
+        write_github_step_summary(url_errors, version_errors)
 
 
 def default_repo_root() -> Path:
@@ -341,7 +433,7 @@ def main() -> int:
     parser.add_argument(
         "--base-ref",
         default="origin/Master",
-        help="Git ref to compare against (default: origin/master)",
+        help="Git ref to compare against (default: origin/Master)",
     )
     parser.add_argument(
         "--repo-root",
